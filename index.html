@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markets Analysis | AI Fullstack</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            <div>
+                <h2>Market<span>Scope</span></h2>
+                <small>AI Market Intelligence</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#products" class="nav-link">▣ Products</a>
+            <a href="#market-trends" class="nav-link">▥ Market Analysis</a>
+            <a href="#ai-insights" class="nav-link">✧ AI Insights</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-card">
+                <div class="profile-avatar">MA</div>
+                <div>
+                    <strong>Market Analyst</strong>
+                    <small>Project Workspace</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>Market Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-indicator"></span>
+                <span>Analysis Dashboard</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="welcome-banner">
+                <div>
+                    <p class="eyebrow">MARKET INTELLIGENCE PLATFORM</p>
+                    <h2>Understand the Smartphone Market</h2>
+                    <p>
+                        Explore products, compare brands and discover
+                        market insights in one place.
+                    </p>
+                    <a href="#products" class="primary-button">
+                        Explore Products →
+                    </a>
+                </div>
+                <div class="welcome-decoration">📊</div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Market Statistics</h2>
+                    <p>Overview of the available smartphone data</p>
+                </div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <div class="stat-icon blue">▣</div>
+                    </div>
+                    <h2 id="totalProducts">18</h2>
+                    <p>Products listed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Brands</span>
+                        <div class="stat-icon purple">◇</div>
+                    </div>
+                    <h2 id="totalBrands">6</h2>
+                    <p>Brands covered</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Price</span>
+                        <div class="stat-icon green">₹</div>
+                    </div>
+                    <h2 id="averagePrice">₹62,037</h2>
+                    <p>Average listed price</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Highest Price</span>
+                        <div class="stat-icon orange">↗</div>
+                    </div>
+                    <h2 id="highestPrice">₹1,29,999</h2>
+                    <p>Highest listed product</p>
+                </div>
+
+            </div>
+
+            <!-- QUICK INSIGHTS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Market Snapshot</h2>
+                    <p>A quick look at the smartphone market</p>
+                </div>
+            </div>
+
+            <div class="snapshot-grid">
+                <div class="snapshot-card">
+                    <span class="snapshot-icon">📱</span>
+                    <div>
+                        <h3>Smartphone Category</h3>
+                        <p>Mobile Phones</p>
+                    </div>
+                </div>
+
+                <div class="snapshot-card">
+                    <span class="snapshot-icon">🏷️</span>
+                    <div>
+                        <h3>Brands Compared</h3>
+                        <p>Apple, Samsung, Vivo, OPPO, Xiaomi and OnePlus</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Product Explorer</h2>
+                    <p>Browse and compare smartphone products by brand</p>
+                </div>
+            </div>
+
+            <div class="product-controls">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="Search smartphone models..."
+                    >
+                </div>
+
+                <select id="brandFilter">
+                    <option value="all">All Brands</option>
+                    <option value="Apple">Apple</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Vivo">Vivo</option>
+                    <option value="OPPO">OPPO</option>
+                    <option value="Xiaomi">Xiaomi</option>
+                    <option value="OnePlus">OnePlus</option>
+                </select>
+
+                <select id="priceSort">
+                    <option value="default">Sort by Price</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+                <input type="number" id="minPrice" placeholder="Min price (₹)">
+                <input type="number" id="maxPrice" placeholder="Max price (₹)">
+            </div>
+
+            <p class="data-note">
+                Note: Product prices shown are illustrative demo prices
+                and are not verified live market prices.
+            </p>
+
+            <!-- PRODUCTS WILL APPEAR HERE (filled by main.ts from data.ts) -->
+            <div id="productContainer"></div>
+
+        </section>
+
+        <!-- MARKET ANALYSIS -->
+        <section id="market-trends" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Market Analysis</h2>
+                    <p>Visual analysis of smartphone brands and prices</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Average Price by Brand</h3>
+                    <p>Comparison of sample product prices</p>
+                    <canvas id="brandChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Product Price Distribution</h3>
+                    <p>Products grouped by price range</p>
+                    <canvas id="priceDistributionChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+<!-- MARKET SEGMENTS -->
+<section id="segments" class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Market Segments</h2>
+            <p>Phones grouped into Budget, Mid-range and Premium</p>
+        </div>
+    </div>
+
+    <div id="segmentGrid" class="segment-grid"></div>
+
+</section>
+        <!-- AI INSIGHTS -->
+        <section id="ai-insights" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>AI Market Insights</h2>
+                    <p>Explore the future AI-powered analysis area</p>
+                </div>
+            </div>
+
+            <div class="ai-insights-card">
+                <div class="ai-icon">✧</div>
+                <div>
+                    <span class="coming-soon">AI ANALYSIS MODULE</span>
+                    <h3>Smarter Market Understanding</h3>
+                    <p>
+                        This section will present market patterns,
+                        brand comparisons and product insights using
+                        AI-powered analysis.
+                    </p>
+                    <span class="ai-status">Frontend preview · AI integration planned</span>
+                </div>
+            </div>
+
+        </section>
+        <!-- AI REPORTS -->
+<section id="ai-reports" class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>AI Reports</h2>
+            <p>Choose a report type and generate a summary from the phone data</p>
+        </div>
+    </div>
+
+    <div class="report-box">
+        <div class="report-controls">
+            <select id="reportType">
+                <option value="brand">Brand comparison report</option>
+                <option value="price">Price analysis report</option>
+                <option value="specs">Specification comparison report</option>
+            </select>
+            <button id="generateReport" class="report-button">Generate Report</button>
+        </div>
+
+        <div id="reportOutput" class="report-output">
+            <p class="report-empty">Pick a report type and press Generate Report.</p>
+        </div>
+    </div>
+
+</section>
+
+        <footer class="footer">
+            <p>MarketScope · AI Fullstack Markets Analysis Project</p>
+            <small>Demo product data for project development</small>
+        </footer>
+
+    </main>
+
+</div>
+<!-- COMPARE WINDOW -->
+<div id="compareModal" class="modal hidden">
+    <div class="modal-box compare-box">
+        <button id="closeCompare" class="modal-close">✕</button>
+        <h2>Compare Phones</h2>
+        <p class="compare-note">Rows with different values are highlighted.</p>
+        <div id="compareTable" class="compare-table-wrap"></div>
+    </div>
+</div>
+<!-- COMPARE BAR -->
+<div id="compareBar" class="compare-bar hidden">
+    <div id="compareNames"></div>
+    <div class="compare-actions">
+        <button id="clearCompare" class="compare-clear">Clear</button>
+        <button id="openCompare" class="compare-open">Compare</button>
+    </div>
+</div>
+<!-- PRODUCT DETAILS WINDOW -->
+<div id="productModal" class="modal hidden">
+    <div class="modal-box">
+        <button id="closeModal" class="modal-close">✕</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalBrand"></p>
+        <div id="modalDetails"></div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>
